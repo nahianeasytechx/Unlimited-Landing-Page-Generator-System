@@ -1,4 +1,80 @@
 </body>
+    <!-- Bootstrap JS Bundle with Popper -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js"></script>
+
+    <!-- offcanvas script bootstrap improvised -->
+<script>
+        // Open main sidebar when the button is clicked
+        document.getElementById('openFromRight').addEventListener('click', function() {
+            var leftOffcanvas = new bootstrap.Offcanvas(document.getElementById('enhancedOffcanvas'));
+            leftOffcanvas.show();
+        });
+        
+        // Add active state to sidebar navigation items
+        document.querySelectorAll('.sidebar-nav-link').forEach(link => {
+            link.addEventListener('click', function(e) {
+                // Prevent default only if it's not a real navigation link
+                if (this.getAttribute('href') === '#') {
+                    e.preventDefault();
+                }
+                
+                // Remove active class from all links
+                document.querySelectorAll('.sidebar-nav-link').forEach(item => {
+                    item.classList.remove('active');
+                });
+                
+                // Add active class to clicked link
+                this.classList.add('active');
+            });
+        });
+        
+        // Demo options functionality
+        document.getElementById('toggleAnimations').addEventListener('click', function(e) {
+            e.preventDefault();
+            const root = document.documentElement;
+            const currentSpeed = getComputedStyle(root).getPropertyValue('--transition-speed');
+            const newSpeed = currentSpeed === '0.3s' ? '0s' : '0.3s';
+            root.style.setProperty('--transition-speed', newSpeed);
+            
+            // Update button text
+            const icon = this.querySelector('i');
+            if (newSpeed === '0s') {
+                icon.className = 'bi bi-toggle-off me-2';
+                this.innerHTML = '<i class="bi bi-toggle-off me-2"></i> Animations Off';
+            } else {
+                icon.className = 'bi bi-toggle-on me-2';
+                this.innerHTML = '<i class="bi bi-toggle-on me-2"></i> Animations On';
+            }
+        });
+        
+        // Change sidebar width
+        document.querySelectorAll('[data-width]').forEach(item => {
+            item.addEventListener('click', function(e) {
+                e.preventDefault();
+                const width = this.getAttribute('data-width');
+                document.documentElement.style.setProperty('--sidebar-width', width + 'px');
+                
+                // Update active state
+                document.querySelectorAll('[data-width]').forEach(el => {
+                    el.classList.remove('active');
+                });
+                this.classList.add('active');
+            });
+        });
+        
+        // Initialize tooltips
+        var tooltipTriggerList = [].slice.call(document.querySelectorAll('[data-bs-toggle="tooltip"]'));
+        var tooltipList = tooltipTriggerList.map(function (tooltipTriggerEl) {
+            return new bootstrap.Tooltip(tooltipTriggerEl);
+        });
+        
+        // Additional functionality to open right sidebar if needed
+        document.getElementById('openInfoPanel').addEventListener('click', function() {
+            var rightOffcanvas = new bootstrap.Offcanvas(document.getElementById('rightOffcanvas'));
+            rightOffcanvas.show();
+        });
+    </script>
+
     <script>
         // Password visibility toggle
         document.getElementById('togglePassword').addEventListener('click', function() {

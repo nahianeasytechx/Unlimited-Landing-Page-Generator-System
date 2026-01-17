@@ -6,8 +6,8 @@ function protectPage() {
     }
 
     if (!isset($_SESSION['user_id'])) {
-        // Use relative path or construct absolute path with base URL
-        $baseUrl = '/landing-system/';
+        // Use the correct base URL
+        $baseUrl = '/sites/landing-system/';
         header('Location: ' . $baseUrl . 'auth/login');
         exit;
     }
