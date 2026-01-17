@@ -5,12 +5,12 @@
         <div class="left-panel">
             <div class="brand-logo">
                 <i class="fas fa-shield-alt"></i>
-                <h1>AdminHub</h1>
+                <h1>Landing Page Generation</h1>
             </div>
             
             <div class="welcome-content">
-                <h2>Welcome to Your Admin Dashboard</h2>
-                <p>Manage your entire system with powerful tools and insights. Access analytics, user management, and system configurations all in one place.</p>
+                <h2>Welcome to Landing Page Generator - Your Mini E-commerce </h2>
+                <p>Create Landing Page ,Manage your entire system with powerful tools and insights. Access analytics, user management, and system configurations all in one place.</p>
             </div>
 
             <div class="features">
@@ -25,16 +25,15 @@
                 <div class="feature-item">
                     <i class="fas fa-users-cog"></i>
                     <div class="feature-text">
-                        <h4>User Management</h4>
+                        <h4>Product & Order System Management</h4>
                         <p>Complete control over user access</p>
                     </div>
                 </div>
-
                 <div class="feature-item">
-                    <i class="fas fa-lock"></i>
+                    <i class="fas fa-users-cog"></i>
                     <div class="feature-text">
-                        <h4>Secure & Encrypted</h4>
-                        <p>Industry-standard security protocols</p>
+                        <h4>User & Employee Management</h4>
+                        <p>Complete control over user access</p>
                     </div>
                 </div>
             </div>
